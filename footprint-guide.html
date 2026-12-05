@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glenn's Footprint: how to read it</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#111726; --line:#1e2637; --line2:#2a3448;
+    --txt:#c7d0e0; --dim:#8b93a7; --faint:#5f6a80;
+    --gold:#F5A623; --bull:#39d98a; --bear:#ff5d6c;
+    --up:#26a69a; --dn:#ef5350; --absorb:#b388ff; --imb:#ffe14d;
+    --orc:#ff6fa8; --orp:#7CFC00; --vol:#4f7fbf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);padding:0 20px 100px;
+       font:16px/1.7 Georgia,"Iowan Old Style",serif}
+  .wrap{max-width:36rem;margin:0 auto}
+  .wide{max-width:56rem;margin:0 auto}
+  header{max-width:56rem;margin:0 auto;padding:64px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:600 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.22em;
+           text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  h1{font:700 clamp(30px,5vw,50px)/1.05 ui-sans-serif,system-ui,sans-serif;
+     letter-spacing:-.025em;color:#fff;margin:0 0 16px}
+  .standfirst{font-size:18px;color:var(--dim);max-width:34rem;margin:0}
+  .byline{margin-top:22px;font:500 12px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--faint)}
+  h2{font:600 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;
+     text-transform:uppercase;color:var(--gold);margin:64px 0 6px;
+     display:flex;align-items:baseline;gap:12px}
+  h2 .n{font-variant-numeric:tabular-nums;color:var(--faint);font-size:12px;letter-spacing:.06em}
+  h3{font:600 20px/1.3 ui-sans-serif,system-ui,sans-serif;color:#fff;margin:0 0 18px}
+  p{margin:0 0 17px}
+  strong,b{color:#fff;font-weight:700}
+  em.k{font-style:normal;color:var(--gold)}
+  ul,ol{margin:0 0 17px;padding-left:22px} li{margin-bottom:8px} li::marker{color:var(--gold)}
+  figure{margin:32px auto;max-width:56rem}
+  .fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  figcaption{margin-top:13px;font:400 13px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--dim)}
+  figcaption b{color:var(--txt);font-weight:600}
+  svg{display:block;width:100%;height:auto}
+  .lbl{font:600 10px ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .num{font:500 11px ui-monospace,Consolas,monospace}
+  .note{font:400 11px ui-sans-serif,system-ui,sans-serif}
+  .big{font:700 12px ui-sans-serif,system-ui,sans-serif}
+  table{width:100%;border-collapse:collapse;margin:22px 0;
+        font:400 14px/1.5 ui-sans-serif,system-ui,sans-serif}
+  th{text-align:left;padding:9px 12px 9px 0;color:var(--dim);
+     font:600 10.5px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.13em;
+     text-transform:uppercase;border-bottom:1px solid var(--line2)}
+  td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{color:#fff;font-weight:600;white-space:nowrap}
+  .callout{background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.32);
+           border-radius:10px;padding:17px 19px;margin:26px 0}
+  .callout p:last-child{margin-bottom:0}
+  .callout .tag{font:700 10px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.18em;
+                text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px}
+  .key{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .key .sw{flex:0 0 42px;height:16px;border-radius:3px}
+  .key .nm{flex:0 0 170px;font:600 13px ui-sans-serif,system-ui,sans-serif;color:#fff}
+  .key .ds{font:400 13.5px ui-sans-serif,system-ui,sans-serif;color:var(--txt)}
+  .new{font:700 9px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;color:#0a0e1a;
+       background:var(--gold);border-radius:3px;padding:2px 5px;margin-left:6px;vertical-align:2px}
+  footer{max-width:56rem;margin:80px auto 0;padding-top:24px;border-top:1px solid var(--line);
+         color:var(--faint);font:400 13px/1.7 ui-sans-serif,system-ui,sans-serif}
+  @media(max-width:600px){.key{flex-wrap:wrap}.key .nm{flex-basis:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Reference &middot; Glenn&rsquo;s Footprint</div>
+  <h1>How to read your footprint chart</h1>
+  <p class="standfirst">Every element on the chart, how it fits the opening-range setup on XYZ100, and what it can&rsquo;t tell you.</p>
+  <div class="byline">xyz:XYZ100 5m on Hyperliquid &middot; Binance perps still supported &middot; updated 5 December 2026</div>
+</header>
+
+<div class="wrap">
+  <h2><span class="n">01</span> What changed on 5 December</h2>
+  <ul>
+    <li><strong>XYZ100 and the other xyz markets</strong> now load from Hyperliquid&rsquo;s live trade feed.</li>
+    <li><strong>ATAS-style view</strong> is the new default: one cell per price, bid &times; ask figures in it, shaded by who won.</li>
+    <li><strong>Opening range</strong> (14:30 to 15:00 UK) drawn on the chart: high, low, middle and volume POC.</li>
+    <li><strong>Cumulative delta panel</strong> and a <strong>statistics table</strong> (Volume, Delta, Cum delta) under the candles.</li>
+    <li><strong>Fit to the action</strong>: auto-fit shows the latest 8 to 22 candles across the full width.</li>
+    <li><strong>Less clutter</strong>: only the 5 setup levels nearest price are drawn.</li>
+  </ul>
+
+  <h2><span class="n">02</span> The anatomy of one candle</h2>
+  <p>Each candle is a block of rows, one row per price it traded at. The thin candle at the left edge shows whether it closed up or down.</p>
+</div>
+
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 760 330" role="img" aria-label="An annotated ATAS-style footprint candle showing bid x ask cells, the point of control and the candle at the left.">
+      <g transform="translate(150,40)">
+        <line x1="0" y1="0" x2="0" y2="150" stroke="#39d98a" stroke-width="1.6" opacity=".55"/>
+        <line x1="0" y1="30" x2="0" y2="125" stroke="#39d98a" stroke-width="7"/>
+      </g>
+      <g transform="translate(170,40)" class="num">
+        <rect x="0" y="0" width="190" height="27" fill="#26a69a" opacity=".22"/>
+        <text x="88" y="18" text-anchor="end" fill="#c7d0e0">0.4</text><text x="95" y="18" text-anchor="middle" fill="#5a6a8a">x</text><text x="102" y="18" fill="#c7d0e0">1.1</text>
+        <g transform="translate(0,30)">
+          <rect x="0" y="0" width="190" height="27" fill="#26a69a" opacity=".78"/>
+          <text x="88" y="18" text-anchor="end" fill="#e8eef7">1.2</text><text x="95" y="18" text-anchor="middle" fill="#5a6a8a">x</text><text x="102" y="18" fill="#39d98a" font-weight="700">6.8</text>
+          <rect x="-4" y="-3" width="198" height="33" fill="#ffffff" opacity=".10"/>
+          <rect x="-4" y="-3" width="198" height="33" fill="none" stroke="#ffffff" stroke-width="2"/>
+        </g>
+        <g transform="translate(0,60)">
+          <rect x="0" y="0" width="190" height="27" fill="#ef5350" opacity=".55"/>
+          <text x="88" y="18" text-anchor="end" fill="#ff5d6c" font-weight="700">4.9</text><text x="95" y="18" text-anchor="middle" fill="#5a6a8a">x</text><text x="102" y="18" fill="#e8eef7">0.9</text>
+        </g>
+        <g transform="translate(0,90)">
+          <rect x="0" y="0" width="190" height="27" fill="#26a69a" opacity=".18"/>
+          <text x="88" y="18" text-anchor="end" fill="#c7d0e0">0.2</text><text x="95" y="18" text-anchor="middle" fill="#5a6a8a">x</text><text x="102" y="18" fill="#c7d0e0">0.3</text>
+        </g>
+        <text x="60" y="140" text-anchor="middle" class="lbl" fill="#ff5d6c">bid</text>
+        <text x="130" y="140" text-anchor="middle" class="lbl" fill="#26a69a">ask</text>
+        <text x="55" y="154" text-anchor="middle" class="note" fill="#5f6a80">sellers</text><text x="55" y="167" text-anchor="middle" class="note" fill="#5f6a80">hitting bids</text>
+        <text x="135" y="154" text-anchor="middle" class="note" fill="#5f6a80">buyers</text><text x="135" y="167" text-anchor="middle" class="note" fill="#5f6a80">lifting offers</text>
+      </g>
+      <g>
+        <path d="M146 100 L128 100" stroke="#39d98a" stroke-width="1"/>
+        <text x="122" y="96" text-anchor="end" class="big" fill="#39d98a">the candle</text>
+        <text x="122" y="111" text-anchor="end" class="note" fill="#8b93a7">green up, red down</text>
+        <path d="M368 85 L440 85" stroke="#ffffff" stroke-width="1"/>
+        <text x="448" y="81" class="big" fill="#ffffff">POC box</text>
+        <text x="448" y="96" class="note" fill="#8b93a7">price with the most volume</text>
+        <text x="448" y="140" class="big" fill="#c7d0e0">Reading a row</text>
+        <text x="448" y="160" class="note" fill="#8b93a7">1.2 x 6.8 means 1.2 units sold into bids</text>
+        <text x="448" y="175" class="note" fill="#8b93a7">and 6.8 units bought from offers.</text>
+        <text x="448" y="190" class="note" fill="#8b93a7">Green row = buyers won that price.</text>
+        <text x="448" y="205" class="note" fill="#8b93a7">Brighter = more traded there.</text>
+        <text x="448" y="230" class="note" fill="#ffe14d">Bold figure = an imbalance (3x the</text>
+        <text x="448" y="245" class="note" fill="#ffe14d">diagonal opposite side).</text>
+      </g>
+      <g transform="translate(170,240)" class="num">
+        <rect x="0" y="0" width="190" height="22" fill="#4f7fbf" opacity=".45"/><text x="95" y="15" text-anchor="middle" fill="#fff">14.5</text>
+        <rect x="0" y="25" width="190" height="22" fill="#26a69a" opacity=".55"/><text x="95" y="40" text-anchor="middle" fill="#fff">+6.4</text>
+        <rect x="0" y="50" width="190" height="22" fill="#26a69a" opacity=".30"/><text x="95" y="65" text-anchor="middle" fill="#fff">+19.0</text>
+        <text x="-10" y="15" text-anchor="end" class="note" fill="#c7d0e0">Volume</text>
+        <text x="-10" y="40" text-anchor="end" class="note" fill="#c7d0e0">Delta</text>
+        <text x="-10" y="65" text-anchor="end" class="note" fill="#c7d0e0">Cum delta</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption><b>Volume at the bid means aggressive selling</b>: someone hit a resting bid. Volume at the ask means aggressive buying. On XYZ100 the figures are units of the perp, about $1 a point each.</figcaption>
+</figure>
+
+<div class="wrap">
+  <h2><span class="n">03</span> The key</h2>
+</div>
+
+<div class="wide">
+  <div class="key"><div class="sw" style="background:linear-gradient(90deg,#ef5350,#26a69a)"></div>
+    <div class="nm">Cells <span class="new">NEW</span></div><div class="ds">ATAS view: one cell per price, green where buyers won, red where sellers won, brighter where more traded. Figures are bid &times; ask.</div></div>
+  <div class="key"><div class="sw" style="background:#fff"></div>
+    <div class="nm">POC box</div><div class="ds">The price with the most volume in that candle. POCs lining up across candles mark a level worth watching.</div></div>
+  <div class="key"><div class="sw" style="background:#ffe14d"></div>
+    <div class="nm">Yellow edge / bold figure</div><div class="ds">Diagonal imbalance: one side is at least 3&times; the other at the neighbouring price.</div></div>
+  <div class="key"><div class="sw" style="background:linear-gradient(90deg,#39d98a,#ff5d6c)"></div>
+    <div class="nm">Stack box</div><div class="ds">Three or more imbalances in a row. Green box = buy side, red = sell side.</div></div>
+  <div class="key"><div class="sw" style="background:#ff6fa8"></div>
+    <div class="nm">ORH / ORL <span class="new">NEW</span></div><div class="ds">Opening range high and low, 14:30 to 15:00 UK. The dashed pink line is the middle.</div></div>
+  <div class="key"><div class="sw" style="background:#7CFC00"></div>
+    <div class="nm">OR POC <span class="new">NEW</span></div><div class="ds">The price with the most volume inside the opening range. Your target on a rejection.</div></div>
+  <div class="key"><div class="sw" style="border:2px solid #ff6fa8"></div>
+    <div class="nm">&#9650; / &#9660; OR marker <span class="new">NEW</span></div><div class="ds">An opening-range level is off screen. It says which one and its price, for example &ldquo;&#9650; ORH 27,253 above&rdquo;.</div></div>
+  <div class="key"><div class="sw" style="background:#e8eaf0"></div>
+    <div class="nm">Cum delta panel <span class="new">NEW</span></div><div class="ds">Running total of buying minus selling since the app started on this symbol. Green area above zero, red below.</div></div>
+  <div class="key"><div class="sw" style="background:#4f7fbf"></div>
+    <div class="nm">Statistics table <span class="new">NEW</span></div><div class="ds">Under each candle: Volume, Delta (buys minus sells) and Cum delta. Shading shows size.</div></div>
+  <div class="key"><div class="sw" style="background:#b388ff"></div>
+    <div class="nm">ABSORB</div><div class="ds">Heavy volume, small range. A fight happened here. Optional chime.</div></div>
+  <div class="key"><div class="sw" style="background:linear-gradient(90deg,#39d98a,#ff5d6c)"></div>
+    <div class="nm">&#9650; &#9660; under a candle</div><div class="ds">Delta divergence: the candle closed against the aggression.</div></div>
+  <div class="key"><div class="sw" style="background:#8b93a7;opacity:.6"></div>
+    <div class="nm">P / b</div><div class="ds">Volume weighted to the top (P) or bottom (b) of the candle.</div></div>
+  <div class="key"><div class="sw" style="background:linear-gradient(90deg,#39d98a,#7aa2ff,#ffa64d)"></div>
+    <div class="nm">Short dashed levels</div><div class="ds">The 5 armed setup levels nearest price, at the right edge. Green/red = stacked imbalance, blue = POC stack, orange = high-volume node.</div></div>
+  <div class="key"><div class="sw" style="background:#ffd23f"></div>
+    <div class="nm">FIRST TOUCH</div><div class="ds">Price has come back to an armed level for the first time. Flash and chirp, then the level retires.</div></div>
+</div>
+
+<div class="wrap">
+  <h2><span class="n">04</span> Reading a rejection at the opening range</h2>
+  <h3>What the footprint adds to your setup</h3>
+  <p>Your setup is a 5-minute candle that pokes through ORH or ORL and closes back inside the range. The candle shape tells you it happened. The footprint tells you <em class="k">why</em>, and that&rsquo;s what separates a real rejection from a pause before a breakout.</p>
+  <p><b>A short at ORH looks strongest when:</b></p>
+  <ul>
+    <li>The rows above ORH show <b>big ask figures that didn&rsquo;t move price</b>: buyers lifting offers and getting nowhere. Often flagged ABSORB.</li>
+    <li>The candle&rsquo;s <b>Delta in the table turns negative</b>, or its cells above the line go red, as it closes back below.</li>
+    <li>The <b>cum delta line stops rising or turns down</b> while price pokes up. Buying is drying up at the level.</li>
+    <li>A <b>red stack</b> appears near the top of the candle, sellers stepping in through several prices.</li>
+  </ul>
+  <p><b>Stand aside when:</b> the candle closes above ORH with green stacked imbalances, strong positive delta and cum delta climbing. That&rsquo;s a breakout being bought, not a rejection.</p>
+  <p>A long at ORL is the mirror image: big bid figures below ORL that don&rsquo;t push price lower, delta turning positive, cum delta turning up.</p>
+  <div class="callout">
+    <span class="tag">Stop and target</span>
+    <p>Stop just past the tip of the rejection candle&rsquo;s wick, target the green OR POC. Size it from the stop distance, then check your stop sits beyond the wick before sending.</p>
+  </div>
+
+  <h2><span class="n">05</span> Cumulative delta and the statistics table</h2>
+  <p><b>Delta</b> is buying minus selling in one candle. <b>Cum delta</b> keeps a running total, so it shows whether buyers or sellers have been in control over the whole session.</p>
+  <ul>
+    <li><b>Price and cum delta rising together</b>: the move has real buying behind it.</li>
+    <li><b>Price making a new high while cum delta doesn&rsquo;t</b>: the high was made on weaker buying. Worth noticing at ORH.</li>
+    <li><b>A Volume figure several times its neighbours</b>: something happened in that candle. Look at where in the candle it traded.</li>
+  </ul>
+  <p>The running total starts from when the app began on this symbol. If you leave it running over a weekend, Monday&rsquo;s cum delta includes the weekend. The <em>change</em> in the line through the session matters more than its level.</p>
+
+  <h2><span class="n">06</span> Absorption</h2>
+  <p>A candle where a lot traded and price went almost nowhere. It&rsquo;s measured against a rolling median of the previous 40 candles: 2&times; the volume in 0.7&times; the range.</p>
+  <div class="callout">
+    <span class="tag">Honest limit</span>
+    <p>It tells you a fight happened at that price. It doesn&rsquo;t tell you who won. Watch what price does next, because that is where the information is.</p>
+  </div>
+
+  <h2><span class="n">07</span> Setups and first-touch alerts</h2>
+  <p>The chart turns key zones into levels and alerts you the first time price comes back to one: <b>a zone forms, price moves away, price pulls back, act on the first touch only.</b> Only the 5 levels nearest price are drawn, as short dashed lines at the right edge.</p>
+  <table>
+    <tr><th>Dashed line</th><th>Zone</th></tr>
+    <tr><td><b style="color:#39d98a">green</b> / <b style="color:#ff5d6c">red</b></td><td><b>Stacked imbalance</b>: 3+ imbalances in a row (green = buy side, red = sell side).</td></tr>
+    <tr><td><b style="color:#7aa2ff">blue</b></td><td><b>POC stack</b>: two or more candles whose POCs line up at one price.</td></tr>
+    <tr><td><b style="color:#ffa64d">orange</b></td><td><b>High-volume node</b>: the biggest volume shelves in the window.</td></tr>
+  </table>
+  <p>A first touch is the cue to look, not a blind entry. A green stack is a long only when price pulls back down into it from above, and a red stack is a short only when price pulls back up into it. Price slicing straight through is a break: stand aside.</p>
+
+  <h2><span class="n">08</span> Divergence markers</h2>
+  <table>
+    <tr><th>Marker</th><th>Meaning</th></tr>
+    <tr><td>&#9660; red, below</td><td>Candle closed <b>up</b> but delta was negative: it rose without aggressive buying behind it.</td></tr>
+    <tr><td>&#9650; green, below</td><td>Candle closed <b>down</b> but delta was positive: it fell while buyers were the aggressors.</td></tr>
+  </table>
+  <div class="callout">
+    <span class="tag">Honest limit</span>
+    <p>Divergences come before reversals often enough to notice and far too rarely to trade on their own. Treat one as a reason to pay attention, never as an entry.</p>
+  </div>
+
+  <h2><span class="n">09</span> Start before the open</h2>
+  <p>On xyz markets the footprint only builds from the moment the app starts, because Hyperliquid doesn&rsquo;t give out past trades for them. For the opening-range setup on XYZ100, start it <b>before 14:30 UK</b>. Binance symbols load past data, set by Mins.</p>
+
+  <h2><span class="n">10</span> Controls</h2>
+  <table>
+    <tr><td>Symbol</td><td>Type and press Apply. <b>xyz:XYZ100</b> is first in the list; other xyz markets and Binance perps are searchable.</td></tr>
+    <tr><td>TF</td><td>Candle size. 5m for the opening-range setup.</td></tr>
+    <tr><td>Mins</td><td>How much past data to load. Binance symbols only; xyz markets build live.</td></tr>
+    <tr><td>Row</td><td>Price step per row. Auto is 2.5 points on XYZ100; fine halves it, coarse doubles it.</td></tr>
+    <tr><td>Imb%</td><td>Imbalance threshold, default 300 (3&times;).</td></tr>
+    <tr><td>View</td><td>Cycles <b>atas</b> (default), clusters (split bid/ask shading) and numbers (split shading with figures).</td></tr>
+    <tr><td>Auto-fit</td><td>ON shows the latest 8 to 22 candles full width and follows price. Pan or zoom turns it off and keeps your zoom while still following new candles.</td></tr>
+    <tr><td>OR</td><td>Opening range lines on or off. On by default.</td></tr>
+    <tr><td>profile</td><td>Volume bars along each row, in clusters and numbers views only.</td></tr>
+    <tr><td>absorb alert</td><td>Chime on a new absorption candle. Off by default.</td></tr>
+    <tr><td>setups</td><td>Setup levels and first-touch alerts. On by default.</td></tr>
+  </table>
+
+  <h2><span class="n">11</span> What this chart cannot tell you</h2>
+  <ul>
+    <li><strong>Who is trading.</strong> Retail, fund, market maker or bot all look the same.</li>
+    <li><strong>What happens next.</strong> Every element is a record of what already happened.</li>
+    <li><strong>Anything before you started it.</strong> On xyz markets the footprint has no history. Restarting it, or changing symbol, starts again from empty. It keeps up to 75 hours of 5-minute candles.</li>
+    <li><strong>Weekend flow is thin.</strong> With US markets shut, XYZ100 is priced only by Hyperliquid&rsquo;s traders. One large order can move it 150 points, as it did at 17:21 on Saturday 5 December. Weekend footprints don&rsquo;t say much about Monday.</li>
+  </ul>
+  <div class="callout">
+    <span class="tag">The discipline point</span>
+    <p>In the fair test on 15 months of NAS100 data, the bare opening-range rejection, traded by fixed rules, came out around break-even. Any edge has to come from your read at the level: exactly the kind of read this chart is for.</p>
+    <p>The way to find out if it helps is to log each trade with what the footprint showed (absorbed or bought, delta sign, cum delta direction) and compare after 40 or 50 trades. A few memorable trades won&rsquo;t answer that. A log will.</p>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>Built from the code in <b>fp_app.py</b>, <b>fp_core.py</b> and <b>zones.py</b>. If you change a threshold there (imbalance ratio, absorption volume or range, the number of candles kept), this guide goes out of date, so update it or note the change. The previous guide is saved as footprint-guide.html.BAK-20261205-preATAS.</p>
+</footer>
+
+</body>
+</html>
